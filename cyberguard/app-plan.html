@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberGuard web application plan for WDD 131.">
+  <meta name="author" content="Dedrick Irby">
+  <title>CyberGuard | Web App Plan</title>
+  <link rel="stylesheet" href="styles/site-plan.css">
+</head>
+<body>
+  <header><div class="wrap">
+    <p class="course">WDD 131 | Final Project Planning</p>
+    <h1>CyberGuard</h1>
+    <p>Small-business cybersecurity awareness web application</p>
+  </div></header>
+  <main>
+    <section>
+      <h2>Purpose and Audience</h2>
+      <p>CyberGuard will help small businesses understand common cybersecurity risks and learn practical ways to protect their computers, accounts, and information. Users will be able to complete a security checklist, experiment with a sample password, and take a short security assessment that provides personalized educational recommendations. The intended audience is small-business owners, managers, and employees who may not have a dedicated cybersecurity team or technical background.</p>
+    </section>
+    <section>
+      <h2>Description of the Dynamic Elements</h2>
+      <p>JavaScript will respond to user input and update the page without reloading it. I plan to use event listeners, functions, arrays, conditional statements, and DOM manipulation.</p>
+      <ul>
+        <li><strong>Interactive security checklist:</strong> Generate a list of security practices from an array. When users check or uncheck an item, display the number of completed tasks and update the progress bar.</li>
+        <li><strong>Password strength demonstration:</strong> Evaluate a made-up sample password as the user types. Show a basic strength label and ideas for improvement, emphasizing length and avoiding common passwords. Never ask visitors to enter an actual password, store the sample, or transmit it.</li>
+        <li><strong>Security assessment:</strong> Present four questions about multi-factor authentication, updates, backups, and employee training. Validate the answers and display a score, a summary, and recommendations based on missing practices.</li>
+        <li><strong>Responsive navigation:</strong> Use a menu button with a click listener to open or close the navigation on small screens.</li>
+      </ul>
+      <p class="note">CyberGuard is an educational tool, not a network scanner or professional security audit. Its scores cannot establish that a business or password is secure.</p>
+    </section>
+    <section>
+      <h2>Pseudocode – Computational Thinking</h2>
+      <h3>Dashboard and checklist</h3>
+      <ol>
+        <li>Store five security tasks in an array of objects, each with an ID and label.</li>
+        <li>When the dashboard loads, loop through the array and create a labeled checkbox for every task.</li>
+        <li>Attach a change event listener to each checkbox.</li>
+        <li>When a checkbox changes, count the checked items.</li>
+        <li>Calculate progress = completed tasks / total tasks × 100.</li>
+        <li>Update the progress bar and display the completed count. If all tasks are complete, display a completion message; otherwise display the remaining tasks.</li>
+      </ol>
+      <h3>Password demonstration</h3>
+      <ol>
+        <li>Select the practice password field and listen for input events.</li>
+        <li>Read the sample value. If it is empty, clear the feedback and stop.</li>
+        <li>Start the score at zero. Add points for length of at least 12 and 16 characters; optionally add a point for varied character types.</li>
+        <li>If the sample contains an obvious common pattern such as “password” or “123456,” display a warning and lower the label.</li>
+        <li>Use conditional statements to show a weak, developing, or stronger sample label and appropriate improvement suggestions.</li>
+        <li>Keep the sample in the browser for this demonstration only; never save it or include it in a request.</li>
+      </ol>
+      <h3>Security assessment</h3>
+      <ol>
+        <li>Store the four questions and their related security recommendations in an array of objects.</li>
+        <li>Loop through the array to display radio button choices of Yes, No, and Not sure.</li>
+        <li>Listen for form submission and prevent the browser from reloading the page.</li>
+        <li>Check that all questions have answers. If any are unanswered, display a message and stop.</li>
+        <li>Set the score to zero and create an empty recommendations array.</li>
+        <li>For each question, add one point for Yes; for No or Not sure, add its recommendation to the array.</li>
+        <li>Display the number of safer practices reported out of four. If the score is 0–1, display “Start with the basics”; if 2–3, display “Keep improving”; if 4, display “Good basic practices reported.”</li>
+        <li>Loop through the recommendations array and render each suggestion. If there are none, remind users to review their practices regularly.</li>
+        <li>Show a reminder that the result is educational and cannot confirm a business is secure.</li>
+      </ol>
+      <h3>Mobile navigation</h3>
+      <ol>
+        <li>Select the menu button and navigation links.</li>
+        <li>When the button is clicked, toggle the navigation's open class and update the button's aria-expanded value.</li>
+        <li>When a navigation link is selected on a small screen, close the menu and reset aria-expanded.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Wireframes</h2>
+      <p>CyberGuard will have two pages: a dashboard (index.html) with the checklist and password demonstration, and a security assessment (assessment.html) with the questions and results. Each layout adapts to a single column on smaller screens.</p>
+      <div class="wire-links">
+        <a href="wireframes.html#dashboard">View dashboard wireframe →</a>
+        <a href="wireframes.html#assessment">View assessment wireframe →</a>
+      </div>
+    </section>
+    <section>
+      <h2>Development Plan</h2>
+      <ol>
+        <li>Build both pages with semantic HTML and a shared navigation and footer.</li>
+        <li>Use a responsive CSS layout with a navy, blue, and white color scheme.</li>
+        <li>Implement the dynamic features with JavaScript in external script files.</li>
+        <li>Test checklist updates, empty and sample password inputs, incomplete and complete assessment submissions, and mobile navigation.</li>
+        <li>Check readability, keyboard accessibility, and mobile layout before publishing to GitHub Pages.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>CyberGuard | WDD 131 | Dedrick Irby</footer>
+</body>
+</html>
